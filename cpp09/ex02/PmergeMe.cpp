@@ -28,55 +28,74 @@ PmergeMe::~PmergeMe() {}
 
 void insertVec() {}
 
-/*
-    - Pair into large and small
-    - Sort large list
-    - Insert backwards with Jacobshtal
-*/
-
-bool vecSorted(const std::vector<int>& vec) {
-    for(int i = 0; i < vec.size() - 1; i++) {
-        if(vec[i] > vec[i + 1])
+bool vecSorted(const std::vector<int> &vec) {
+    for (int i = 0; i < vec.size() - 1; i++) {
+        if (vec[i] > vec[i + 1])
             return false;
     }
     return true;
 }
 
-void recSort(std::vector<int> &lg, std::vector<int> &sm, int i) {
-    if(i + 1 < lg.size()) {
-        if(lg[i] > lg[i+1]) {
-            std::swap(lg[i], lg[i+1]);
-            std::swap(sm[i], sm[i+1]);
-        } 
-    } 
-    if(!vecSorted(lg)) {
-        if(i+1 >= lg.size())
-            recSort(lg, sm, 0);
-        else  
-            recSort(lg, sm, i+1);
-    } else
-        return;
+void insertLeftover(std::vector<int> &vec, int lf) {
+    for (size_t i = 0; i < vec.size(); i++) {
+        if (lf < vec[i])
+            vec.insert(vec.begin(), lf);
+        else if (vec[i] < lf && lf < vec[i + 1])
+            vec.insert(vec.begin() + i, lf);
+        else
+            vec.push_back(lf);
+    }
 }
 
-void pairVec(const std::vector<int> &vec, std::vector<int> &sm, std::vector<int> &lg) {
-    for (int i = 0; i < vec.size() - 1; i++) {
-        sm.push_back((vec[i] < vec[i + 1]) ? vec[i] : vec[i + 1]);
-        lg.push_back((vec[i] > vec[i + 1]) ? vec[i] : vec[i + 1]);
+void pairVec(std::vector<int> &vec) {
+    if (vec.size() < 2)
+        return;
+
+    bool hasStraggler = vec.size() % 2;
+    int straggler = hasStraggler ? vec.back() : 0;
+    std::vector<std::pair<int, int> > pairs;
+    for (size_t i = 0; i + 1 < vec.size(); i += 2) {
+        std::pair<int, int> newP = (vec[i] < vec[i + 1]) ? std::make_pair(vec[i], vec[i + 1])
+                                                         : std::make_pair(vec[i + 1], vec[i]);
+        pairs.push_back(newP);
     }
-    if(lg.size() > 2)
-        pairVec()
-    // recSort();
-    if (vec.size() % 2) {
-        ; // odd leftover binary search and insert at the end
+
+    std::vector<int> win;
+    for (std::vector<std::pair<int, int> >::iterator it = pairs.begin(); it != pairs.end(); ++it)
+        win.push_back(it->second);
+
+    pairVec(win);
+
+    std::vector<bool> used(pairs.size(), false);
+    std::vector<int> pend;
+    for (size_t i = 0; i < pairs.size(); i++) {
+        for (size_t j = 0; j < win.size(); j++) {
+            if (!used[i] && win[j] == pairs[i].second) {
+                used[i] = true;
+                pend.push_back(pairs[i].first);
+                break;
+            }
+        }
     }
+    if (hasStraggler)
+        pend.push_back(straggler);
+
+    std::vector<int> chain = win;
+    chain.insert(chain.begin(), pend[0]);
 }
 
 void PmergeMe::sortVec() {
     /*
-     * Pairing function: Takes the input vector and creates smaller and larger vectors (plus handles an odd leftover element).
-     * Recursive sorting function: Recursively sorts the larger elements while preserving their association with the smaller elements.
-     * Insertion function: Inserts the pending smaller elements into the sorted main chain using binary search and Jacobsthal ordering.
-*/
+     * Pairing function: Takes the input vector and creates smaller and larger vectors (plus handles
+     * an odd leftover element).
+     *
+     * Recursive sorting function: Recursively sorts the larger elements
+     * while preserving their association with the smaller elements.
+     *
+     * Insertion function: Inserts the
+     * pending smaller elements into the sorted main chain using binary search and Jacobsthal
+     * ordering.
+     */
     if (vecInp.size() <= 1)
         return;
     if (vecInp.size() == 2) {
@@ -84,7 +103,7 @@ void PmergeMe::sortVec() {
             std::swap(vecInp[0], vecInp[1]);
         return;
     }
-    std::vector<int> sm;
-    std::vector<int> lg;
+    // std::vector<int> sm;
+    // std::vector<int> lg;
     // recSort();
 }
