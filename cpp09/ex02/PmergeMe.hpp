@@ -13,6 +13,8 @@ class PmergeMe {
     PmergeMe &operator=(const PmergeMe &rhs);
     ~PmergeMe();
 
+    static size_t comps;
+
     void sortVec();
     // void sortDeq();
 

@@ -2,6 +2,8 @@
 #include <deque>
 #include <vector>
 
+size_t comps = 0;
+
 PmergeMe::PmergeMe() {}
 
 PmergeMe::PmergeMe(std::vector<int> vec) {
@@ -47,12 +49,12 @@ void insertLeftover(std::vector<int> &vec, int lf) {
     }
 }
 
-void pairVec(std::vector<int> &vec) {
+/* void pairVec(std::vector<int> &vec) {
     if (vec.size() < 2)
         return;
 
-    bool hasStraggler = vec.size() % 2;
-    int straggler = hasStraggler ? vec.back() : 0;
+    bool hasStrag = vec.size() % 2;
+    int strag = hasStrag ? vec.back() : 0;
     std::vector<std::pair<int, int> > pairs;
     for (size_t i = 0; i + 1 < vec.size(); i += 2) {
         std::pair<int, int> newP = (vec[i] < vec[i + 1]) ? std::make_pair(vec[i], vec[i + 1])
@@ -60,28 +62,68 @@ void pairVec(std::vector<int> &vec) {
         pairs.push_back(newP);
     }
 
-    std::vector<int> win;
+    std::vector<int> winners;
     for (std::vector<std::pair<int, int> >::iterator it = pairs.begin(); it != pairs.end(); ++it)
-        win.push_back(it->second);
+        winners.push_back(it->second);
 
-    pairVec(win);
+    pairVec(winners);
 
     std::vector<bool> used(pairs.size(), false);
     std::vector<int> pend;
     for (size_t i = 0; i < pairs.size(); i++) {
-        for (size_t j = 0; j < win.size(); j++) {
-            if (!used[i] && win[j] == pairs[i].second) {
+        for (size_t j = 0; j < winners.size(); j++) {
+            if (!used[i] && winners[j] == pairs[i].second) {
                 used[i] = true;
                 pend.push_back(pairs[i].first);
                 break;
             }
         }
     }
-    if (hasStraggler)
-        pend.push_back(straggler);
+    if (hasStrag)
+        pend.push_back(strag);
 
-    std::vector<int> chain = win;
+    std::vector<int> chain = winners;
     chain.insert(chain.begin(), pend[0]);
+} */
+
+/*
+    recurse on a vector of indices (or iterators) into the original data, comparing data[idx].
+    Each winner index maps to its loser index in a side table.
+    The type stays std::vector<size_t> at every level.
+    // void pairPairVec(std::vector<std::pair<int, int> > pair) {}
+*/
+
+// void insertBinVec() {}
+// void insertJacVec(std::vector<int> &chain, const std::vector<int> &pend) {
+//     if (pend.empty())
+//         return;
+// }
+
+void pairVec(std::vector<int> &vec, size_t size) {
+    if (vec.size() < 2)
+        return;
+
+    bool hasStrag = vec.size() % 2;
+    int strag = hasStrag ? vec.back() : 0;
+    std::vector<std::pair<int, int> > pairs;
+    size_t gap = size - 1;
+    for (size_t i = gap - 1; i + gap < vec.size(); i += size) {
+        // straggler
+        // if(!vec[i + ])
+
+        if (vec[i] < vec[i + gap]) {
+            // swap all chars from current to i - gap index inclusively
+            // (15 vs 6) -> swap(vec[i], vec[i + gap]) -> swap(vec[0], vec[1]);
+            // (6,15) vs (8,16) -> swap(vec[i], vec[i + gap]) -> swap(vec[1], vec[3]);
+
+            // copy the whole pair element
+            for (int j = i - gap; j <= i; j++) {
+                std::swap(vec[j], vec[j + gap]);
+            }
+        }
+    }
+
+    pairVec(vec, size * 2);
 }
 
 void PmergeMe::sortVec() {
