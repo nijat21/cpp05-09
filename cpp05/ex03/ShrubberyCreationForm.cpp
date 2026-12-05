@@ -6,6 +6,9 @@
 #include <iostream>
 #include <string>
 
+ShrubberyCreationForm::ShrubberyCreationForm()
+    : AForm("ShrubberyCreationForm", 145, 137), target("default target") {}
+
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target)
     : AForm("ShrubberyCreationForm", 145, 137), target(target) {}
 

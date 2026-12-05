@@ -3,6 +3,8 @@
 #include <iostream>
 #include <string>
 
+Bureaucrat::Bureaucrat() : name("default"), grade(150) {}
+
 Bureaucrat::Bureaucrat(const std::string name, int grade) : name(name) {
     if (grade < 1)
         throw GradeTooHighException();

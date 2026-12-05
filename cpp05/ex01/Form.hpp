@@ -8,6 +8,7 @@ class Bureaucrat;
 
 class Form {
   public:
+    Form();
     Form(const std::string name, int signGrade, int execGrade);
     Form(const Form &src);
     Form &operator=(const Form &rhs);

@@ -3,6 +3,9 @@
 #include <iostream>
 #include <string>
 
+PresidentialPardonForm::PresidentialPardonForm()
+    : AForm("PresidentialPardonForm", 25, 5), target("default target") {}
+
 PresidentialPardonForm::PresidentialPardonForm(const std::string &target)
     : AForm("PresidentialPardonForm", 25, 5), target(target) {}
 

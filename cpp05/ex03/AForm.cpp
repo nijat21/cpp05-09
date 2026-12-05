@@ -3,6 +3,8 @@
 #include <iostream>
 #include <string>
 
+AForm::AForm() : name("default"), _signed(false), signGrade(15), execGrade(5) {}
+
 AForm::AForm(const std::string &name, int signGrade, int execGrade)
     : name(name), _signed(false), signGrade(signGrade), execGrade(execGrade) {}
 

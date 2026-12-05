@@ -5,6 +5,9 @@
 #include <iostream>
 #include <string>
 
+RobotomyRequestForm::RobotomyRequestForm()
+    : AForm("RobotomyRequestForm", 72, 45), target("default target") {}
+
 RobotomyRequestForm::RobotomyRequestForm(const std::string &target)
     : AForm("RobotomyRequestForm", 72, 45), target(target) {}
 

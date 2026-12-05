@@ -3,8 +3,15 @@
 #include <iostream>
 #include <string>
 
-AForm::AForm(const std::string& name, int signGrade, int execGrade)
-    : name(name), _signed(false), signGrade(signGrade), execGrade(execGrade) {}
+AForm::AForm() : name("default"), _signed(false), signGrade(15), execGrade(5) {}
+
+AForm::AForm(const std::string &name, int signGrade, int execGrade)
+    : name(name), _signed(false), signGrade(signGrade), execGrade(execGrade) {
+    if (signGrade < 1 || execGrade < 1)
+        throw GradeTooHighException();
+    else if (signGrade > 150 || execGrade > 150)
+        throw GradeTooLowException();
+}
 
 AForm::AForm(const AForm &src)
     : name(src.name), _signed(src._signed), signGrade(src.signGrade), execGrade(src.execGrade) {}
@@ -40,9 +47,9 @@ void AForm::beSigned(const Bureaucrat &b) {
         _signed = true;
 }
 
-void AForm::checkExecReq(const Bureaucrat& b) const {
-	if(b.getGrade() > execGrade)
-		throw GradeTooLowException();
+void AForm::checkExecReq(const Bureaucrat &b) const {
+    if (b.getGrade() > execGrade)
+        throw GradeTooLowException();
 }
 
 const char *AForm::GradeTooHighException::what() const throw() {
