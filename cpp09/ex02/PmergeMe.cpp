@@ -100,43 +100,67 @@ void insertLeftover(std::vector<int> &vec, int lf) {
 // }
 
 void pairVec(std::vector<int> &vec, size_t size) {
-    if (vec.size() < 2)
+    size_t nPairs = static_cast<int>(vec.size() / size);
+    if (nPairs < 2)
         return;
 
-    bool hasStrag = vec.size() % 2;
-    int strag = hasStrag ? vec.back() : 0;
-    std::vector<std::pair<int, int> > pairs;
-    size_t gap = size - 1;
-    for (size_t i = gap - 1; i + gap < vec.size(); i += size) {
-        // straggler
-        // if(!vec[i + ])
-
-        if (vec[i] < vec[i + gap]) {
-            // swap all chars from current to i - gap index inclusively
-            // (15 vs 6) -> swap(vec[i], vec[i + gap]) -> swap(vec[0], vec[1]);
-            // (6,15) vs (8,16) -> swap(vec[i], vec[i + gap]) -> swap(vec[1], vec[3]);
-
-            // copy the whole pair element
-            for (int j = i - gap; j <= i; j++) {
-                std::swap(vec[j], vec[j + gap]);
-            }
-        }
+    size_t gap = size / 2;
+    for (size_t start = 0; start + size <= vec.size(); start += size) {
+        if (vec[start + gap - 1] > vec[start + size - 1])
+            std::swap_ranges(vec.begin() + start, vec.begin() + start + gap,
+                             vec.begin() + start + gap);
     }
 
     pairVec(vec, size * 2);
+
+    // there's no unpaired element to initiate pend
+    /* CASES:
+        - pair_size=4; v=[ (1,3,2,9) ] -> no action
+        - pair_size=4; v=[ (1,3,2,9), 4 ] -> no action
+    */
+    bool hasStrag = vec.size() % size;
+    if (nPairs < 2 && (!hasStrag || (hasStrag && (vec.size() % size < gap))))
+        return;
+
+    // build lists from pairs
+    // how to keep track of a / b division
+    // how to isolate last element + leftover
+    std::vector<int> main; // B1 and rest of A -s
+    std::vector<int> pend; // rest of B -s
+
+    // push the first pair (b1,a1)
+    /* CASES:
+        - size=3; v=[((1,3),(2,9))]
+        - size=4; v=[((1,3),(2,9)), 4]
+        - size=4; v=[((1,3),(2,9)), (4,7)]
+        - size=4; v=[((1,3),(2,9)), ((4,7),(5,8)), (6,11), 10]
+
+        - pair_size=2; v=[ (1,3), (2,9) ] -> main=[1,3,9]; pend=[2]
+    */
+
+    main.insert(main.begin(), vec.begin(), vec.begin() + size);
+    for (size_t start = size; start + size <= vec.size(); start += size) {
+        pend.insert(pend.begin(), vec.begin() + start, vec.begin() + start + gap);
+
+        if (std::vector<int>(vec.begin() + start + gap, vec.begin() + start + size).size() < 2)
+            continue;
+
+        if (vec[start + size - 1])
+            main.insert(main.begin(), vec.begin() + start + gap, vec.begin() + start + size);
+    }
+
+    // Jacobsthal sequence(JS) per number of pairs + additional b there might be
+    // insert B -s to main according to JS
+    // leftovers inserted to the end of the main after pend has been inserted
+
+    vec = main;
 }
 
 void PmergeMe::sortVec() {
     /*
-     * Pairing function: Takes the input vector and creates smaller and larger vectors (plus handles
-     * an odd leftover element).
-     *
-     * Recursive sorting function: Recursively sorts the larger elements
-     * while preserving their association with the smaller elements.
-     *
-     * Insertion function: Inserts the
-     * pending smaller elements into the sorted main chain using binary search and Jacobsthal
-     * ordering.
+     * Pairing function
+     * Recursive sorting function
+     * Insertion function
      */
     if (vecInp.size() <= 1)
         return;
