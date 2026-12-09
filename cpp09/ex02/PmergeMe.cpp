@@ -119,7 +119,7 @@ void pairVec(std::vector<int> &vec, size_t size) {
         - pair_size=4; v=[ (1,3,2,9), 4 ] -> no action
     */
     bool hasStrag = vec.size() % size;
-    if (nPairs < 2 && (!hasStrag || (hasStrag && (vec.size() % size < gap))))
+    if (nPairs < 1 || (nPairs == 1 && (!hasStrag || (hasStrag && (vec.size() % size < gap)))))
         return;
 
     // build lists from pairs
@@ -130,28 +130,28 @@ void pairVec(std::vector<int> &vec, size_t size) {
 
     // push the first pair (b1,a1)
     /* CASES:
-        - size=3; v=[((1,3),(2,9))]
-        - size=4; v=[((1,3),(2,9)), 4]
-        - size=4; v=[((1,3),(2,9)), (4,7)]
-        - size=4; v=[((1,3),(2,9)), ((4,7),(5,8)), (6,11), 10]
+        - pair_size=4; v=[(1,3,2,9), 4]
+        - pair_size=4; v=[(1,3,2,9), (4,7)]
+        - pair_size=4; v=[(1,3,2,9), (4,7,5,8), (6,11), 10]
 
+        - pair_size=4; v=[(1,3,2,9), (4,7,5,8)]
         - pair_size=2; v=[ (1,3), (2,9) ] -> main=[1,3,9]; pend=[2]
     */
 
     main.insert(main.begin(), vec.begin(), vec.begin() + size);
-    for (size_t start = size; start + size <= vec.size(); start += size) {
+    size_t start;
+    for (start = size; start + size <= vec.size(); start += size) {
         pend.insert(pend.begin(), vec.begin() + start, vec.begin() + start + gap);
-
-        if (std::vector<int>(vec.begin() + start + gap, vec.begin() + start + size).size() < 2)
-            continue;
-
-        if (vec[start + size - 1])
-            main.insert(main.begin(), vec.begin() + start + gap, vec.begin() + start + size);
+        main.insert(main.begin(), vec.begin() + start + gap, vec.begin() + start + size);
     }
-
+    if (start + gap <= vec.size()) // add leftover member
+        pend.insert(pend.begin(), vec.begin() + start, vec.begin() + start + gap);
+    
     // Jacobsthal sequence(JS) per number of pairs + additional b there might be
     // insert B -s to main according to JS
     // leftovers inserted to the end of the main after pend has been inserted
+
+
 
     vec = main;
 }
