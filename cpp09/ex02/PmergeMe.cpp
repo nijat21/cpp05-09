@@ -1,6 +1,7 @@
 #include "PmergeMe.hpp"
 #include <deque>
 #include <vector>
+#include <stdexcept>
 
 size_t comps = 0;
 
@@ -93,7 +94,33 @@ void insertLeftover(std::vector<int> &vec, int lf) {
     // void pairPairVec(std::vector<std::pair<int, int> > pair) {}
 */
 
-// void insertBinVec() {}
+std::vector<int> insertOrder(int n) {
+	int prev = 1;
+	int curr = 3;
+	std:vector<int> res;
+	while(prev < n) {
+		for(int i = curr; i > prev; --i) 
+			res.push_back(i);
+		
+		int next = curr + prev * 2;
+		prev = curr;
+		curr = next;
+	}
+	return res;
+}
+
+void insertBinVec(std::vector<int>& src, std::vector<int>& dst) {
+	int i = dst.length() / 2;
+	while() {
+		if(src[src.length() - 1] < dst[i])
+			i /= 2;
+		else(src[src.length() - 1] > dst[i]) 
+			i += i / 2;
+		else
+
+	}
+}
+
 // void insertJacVec(std::vector<int> &chain, const std::vector<int> &pend) {
 //     if (pend.empty())
 //         return;
@@ -150,7 +177,14 @@ void pairVec(std::vector<int> &vec, size_t size) {
     // Jacobsthal sequence(JS) per number of pairs + additional b there might be
     // insert B -s to main according to JS
     // leftovers inserted to the end of the main after pend has been inserted
-
+    
+	size_t pendSize = pend.size() / size;
+	if(pendSize <= 0)
+		throw std::logic_error("pendSize <= 0");
+	else if(pendSize == 1)
+		;// insert directly
+	std::vector<int> io = insertOrder(pendSize);
+	// insert with order	
 
 
     vec = main;
