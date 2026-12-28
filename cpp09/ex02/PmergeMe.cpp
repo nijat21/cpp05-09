@@ -2,6 +2,7 @@
 #include <deque>
 #include <vector>
 #include <stdexcept>
+#include <algorithm>
 
 size_t comps = 0;
 
@@ -94,37 +95,45 @@ void insertLeftover(std::vector<int> &vec, int lf) {
     // void pairPairVec(std::vector<std::pair<int, int> > pair) {}
 */
 
-std::vector<int> insertOrder(int n) {
+std::vector<int> insertOrder(int size) { 
+    size++; // as my pend starts from b2
 	int prev = 1;
 	int curr = 3;
-	std:vector<int> res;
-	while(prev < n) {
-		for(int i = curr; i > prev; --i) 
-			res.push_back(i);
+	std::vector<int> res;
+	while(prev < size) {
+        int upper = std::min(curr, size);
+
+		for(int i = upper; i > prev; --i) // (b3, b2, b5, b4) -> indexes (1, 0, 3, 2)
+			res.push_back(i - 2); 
 		
 		int next = curr + prev * 2;
 		prev = curr;
 		curr = next;
 	}
-	return res;
+	return res; 
 }
 
-void insertBinVec(std::vector<int>& src, std::vector<int>& dst) {
-	int i = dst.length() / 2;
-	while() {
-		if(src[src.length() - 1] < dst[i])
-			i /= 2;
-		else(src[src.length() - 1] > dst[i]) 
-			i += i / 2;
-		else
+void binaryInsert(std::vector<int> &chain, const std::vector<int> &pend, int elSize) {
+    if (pend.empty()) 
+        throw std::invalid_argument("Empty pend in binaryInsert");
 
-	}
+    // elSize = 2
+    // pend[0] == b2
+    // pend [ (1,8) (6,10) ]
+    std::vector<int> io = insertOrder(pend.size()); // (1, 0)
+
+    for(std::vector<int>::const_iterator it = io.cbegin(); it != io.cend(); ++it) { 
+        int curr = pend[(*it + 1) * elSize - 1];
+
+        for(int j = elSize + (*it) * elSize - 1; j >= elSize - 1; j -= elSize) {
+            // index of the
+            // main chain -> [b1,a1,a2,a3] 
+            // main chain -> [b1,a1,b2,a2,a3] 
+            // main chain -> [b1,a1] 
+        }
+
+    }
 }
-
-// void insertJacVec(std::vector<int> &chain, const std::vector<int> &pend) {
-//     if (pend.empty())
-//         return;
-// }
 
 void pairVec(std::vector<int> &vec, size_t size) {
     size_t nPairs = static_cast<int>(vec.size() / size);
@@ -181,10 +190,12 @@ void pairVec(std::vector<int> &vec, size_t size) {
 	size_t pendSize = pend.size() / size;
 	if(pendSize <= 0)
 		throw std::logic_error("pendSize <= 0");
-	else if(pendSize == 1)
-		;// insert directly
+    else if(pendSize == 1){
+        // insert first pending directly
+        return ;
+    }
+    // insert with order indexes (1, 0, 3, 2)
 	std::vector<int> io = insertOrder(pendSize);
-	// insert with order	
 
 
     vec = main;
